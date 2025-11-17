@@ -1,7 +1,12 @@
 .app-layout {
   min-height: 100vh;
 
+  :global(.ant-layout-header) {
+    background-color: #003366 !important; 
+  }
+
   .app-header {
+    background-color: #003366;
     padding-left: 16px;
     padding-right: 16px;
     display: flex;
@@ -25,10 +30,36 @@
     .app-menu {
       flex: 1;
       min-width: 0;
+
+      :global(.ant-menu-dark) {
+        background-color: transparent !important; 
+      }
+
+      // base items
+      :global(.ant-menu-dark.ant-menu-horizontal > .ant-menu-item),
+      :global(.ant-menu-dark.ant-menu-horizontal > .ant-menu-submenu) {
+        border-bottom: 2px solid transparent;
+      }
+
+      
+      :global(.ant-menu-dark.ant-menu-horizontal > .ant-menu-item-selected),
+      :global(.ant-menu-dark.ant-menu-horizontal > .ant-menu-submenu-selected) {
+        border-bottom-color: #ffffff;
+        background-color: transparent !important;
+      }
+    }
+
+    .user-info {
+      padding-left: 16px;
     }
   }
 
   :global(.ant-layout-content) {
     height: 100%;
   }
+}
+
+
+:global(.ant-layout-header .ant-menu-dark) {
+  background-color: transparent !important;
 }
